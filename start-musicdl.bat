@@ -26,6 +26,7 @@ if not errorlevel 1 (
 rem ---- locate node (it may not be in system PATH) ----
 set "NODE_EXE="
 for %%I in (node.exe) do if not "%%~$PATH:I"=="" set "NODE_EXE=%%~$PATH:I"
+if not defined NODE_EXE if exist "%~dp0runtime\node\node.exe" set "NODE_EXE=%~dp0runtime\node\node.exe"
 if not defined NODE_EXE if exist "C:\Users\Administrator\.workbuddy\binaries\node\versions\22.22.2-6\node.exe" set "NODE_EXE=C:\Users\Administrator\.workbuddy\binaries\node\versions\22.22.2-6\node.exe"
 if not defined NODE_EXE (
   echo [MusicDL] node.exe not found.
